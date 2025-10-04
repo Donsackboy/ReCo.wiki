@@ -1,7 +1,6 @@
 
 | Hito | Descripción |   Estado   | Fecha de entrega | 
 |------|-------------|------------|----------------- |
-| **Análisis de Requerimientos** | Análisis de Requerimientos y Diseño de Interacciones | ✅ Completo | 03/10/2025 |
 | **Planificación y Diseño** | Diseño de arquitectura del sistema, mockups UI y definición de base de datos | ✅ Completo | 03/10/2025 |
 | **Desarrollo Base** | Implementación de Homepage, Header, CRUD de refugios (Admin) y conexión Frontend-Backend | ⏳ Pendiente | /10/2025 |
 | **Módulo de Refugios** | CRUD de animales, gestión de insumos, implementación de roles y despliegue en servidor remoto | ⏳ Pendiente | /10/2025 |
