@@ -1,9 +1,8 @@
-
-| Hito | Descripción |   Estado   | Fecha de entrega | 
-|------|-------------|------------|----------------- |
-| **Planificación y Diseño** | Diseño de arquitectura del sistema, mockups UI y definición de base de datos | ✅ Completo | 03/10/2025 |
-| **Desarrollo Base** | Implementación de Homepage, Header, CRUD de refugios (Admin) y conexión Frontend-Backend | ⏳ Pendiente | /10/2025 |
-| **Módulo de Refugios** | CRUD de animales, gestión de insumos, implementación de roles y despliegue en servidor remoto | ⏳ Pendiente | /10/2025 |
-| **Funcionalidades Avanzadas** | Sistema de seguridad (login/roles), integración de donaciones, fichas de refugio mejoradas y tests de usabilidad | ⏳ Pendiente | /11/2025 |
-| **Optimización y Pulido** | Corrección de errores, optimización de rendimiento, ajustes UI/UX y documentación de uso | ⏳ Pendiente | /11/2025 |
-| **Entrega Final** | Versión estable desplegada en servidor y preparación de presentación final | ⏳ Pendiente | /11/2025 |
+| Tarea | Recursos | Estado | Fecha de entrega | 
+|-------|----------|--------|------------------|
+| **Planificación y Diseño** | Coordinador, Diseñador UI, Canva/Figma, Docs online | 🔄 In Progress | 10/10/2025 |
+| **Desarrollo Base (Localhost)** | Frontend & Backend Dev, Git/GitHub, Localhost | 🔄 In Progress | 20/10/2025 |
+| **Módulo de Refugios** | Frontend & Backend Dev, Tester, DB, Servidor remoto | ⏳ Not yet started | 30/10/2025 |
+| **Optimización y Nuevas Funcionalidades** | Frontend & Backend Dev, QA Tester, APIs (login/donaciones) | ⏳ Not yet started | 10/11/2025 |
+| **Pulido Final** | Equipo completo, QA Tester, Tracking bugs, Optimización | ⏳ Not yet started | 17/11/2025 |
+| **Entrega Final** | Coordinador, Equipo dev, Documentación, Presentación final | ⏳ Not yet started | 20/11/2025 |
