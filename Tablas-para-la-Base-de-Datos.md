@@ -54,7 +54,7 @@ Registra los animales disponibles, adoptados o en hogar temporal.
 | id_animal (FK)  | INT                                        | Animal acogido           |
 | fecha_inicio    | DATE                                       | Inicio del cuidado       |
 | fecha_fin       | DATE                                       | Fin estimado             |
-| estado          | ENUM('en_proceso','aprobado','finalizado') | Estado de la postulación |
+| estado          | ENUM('en_proceso','aprobado','finalizado','rechazado', 'cancelado_usuario') | Estado de la postulación |
 |motivo_postulacion|TEXT|Por qué quiere ser hogar temporal|
 |experiencia_previa|TEXT| Experincia con animales|
 |tipo_vivienda|ENUM ("casa", "departamento", "otro"| Tipo de hogar|
@@ -62,6 +62,8 @@ Registra los animales disponibles, adoptados o en hogar temporal.
 |duracion_disponible|VARCHAR(50)|Ej: "1-3 meses"|
 |fecha_postulacion| DATETIME|Cuándo postuló|
 |motivo_rechazo| TEXT|Si fue rechazado, por qué|
+|motivo_cancelacion| TEXT|Si el usuario cancela, por qué|
+|fecha_cancelacion|DATETIME|Cuándo canceló el usuario|
 
 ## 5. Tabla "Donaciones"
 Control de las donaciones únicas y recurrentes (suscripciones).
