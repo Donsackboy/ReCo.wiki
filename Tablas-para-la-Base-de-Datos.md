@@ -23,6 +23,11 @@ Información de cada refugio conectado a la red ReCo.
 | correo_contacto | VARCHAR(100) | Email de contacto |
 | teléfono | VARCHAR(20) | Teléfono |
 | descripción | TEXT | Breve descripción del refugio |
+| latitud | DECIMAL(10,8) | Latitud GPS |
+| longitud | DECIMAL(11,8) | Longitud GPS |
+| direccion_completa | VARCHAR(255) | Dirección completa para mostrar |
+| comuna | VARCHAR(100) | Comuna (para filtros) |
+| region | VARCHAR(100) | Región (para filtros) |
 
 ## 3. Tabla "Animales"
 Registra los animales disponibles, adoptados o en hogar temporal.
