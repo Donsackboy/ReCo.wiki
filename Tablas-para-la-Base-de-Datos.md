@@ -11,6 +11,7 @@ Guarda los datos generales de todas las personas (adoptantes, donantes, voluntar
 |   dirección          |  VARCHAR(150) |                            Domicilio                                  |
 | tipo_usuario         |     ENUM      |                         Rol en el sistema                             |
 |contador_voluntariados|      INT      |Cantidad de veces que ha sido voluntario (se actualiza automáticamente)|
+|contador_hogares_temporales| INT | Cantidad de hogares temporales completados|
 
 ## 2. Tabla "Refugios"
 Información de cada refugio conectado a la red ReCo.
@@ -40,6 +41,9 @@ Registra los animales disponibles, adoptados o en hogar temporal.
 | edad | INT | Edad |
 | estado | ENUM('disponible','adoptado','en_hogar_temporal') | Estado actual |
 | id_refugio (FK) | INT | Refugio responsable |
+|busca_hogar_temporal|BOOLEAN|TRUE  si necesita hogar temporal|
+|motivo_hogar_temporal|TEXT|Razón(recuperación, falta de espacio en refugio, etc)|
+|duracion_estimada_hogar|VARCHAR(50)|Ej:"2-4 semanas"|
 
 ## 4. Tabla "HogaresTemporales" *(opcional)*
 
@@ -51,6 +55,13 @@ Registra los animales disponibles, adoptados o en hogar temporal.
 | fecha_inicio    | DATE                                       | Inicio del cuidado       |
 | fecha_fin       | DATE                                       | Fin estimado             |
 | estado          | ENUM('en_proceso','aprobado','finalizado') | Estado de la postulación |
+|motivo_postulacion|TEXT|Por qué quiere ser hogar temporal|
+|experiencia_previa|TEXT| Experincia con animales|
+|tipo_vivienda|ENUM ("casa", "departamento", "otro"| Tipo de hogar|
+|tiene_otras_mascotas|BOLEAN|Si tiene mascotas|
+|duracion_disponible|VARCHAR(50)|Ej: "1-3 meses"|
+|fecha_postulacion| DATETIME|Cuándo postuló|
+|motivo_rechazo| TEXT|Si fue rechazado, por qué|
 
 ## 5. Tabla "Donaciones"
 Control de las donaciones únicas y recurrentes (suscripciones).
@@ -104,3 +115,101 @@ Tabla intermedia (N:N) entre `Usuarios` y `Eventos`.
 | asistencia | BOOLEAN | `TRUE` si asistió (marcado por el refugio) |
 
 🔸 Cuando `asistencia = TRUE`, el sistema **incrementa automáticamente** el campo `contador_voluntariados` del usuario.
+
+## 9. Tabla "HistorialMedico"
+Expediente médico completo de cada animal.
+
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| id_historial (PK) | INT | Identificador |
+| id_animal (FK) | INT | Animal |
+| tipo_atencion | ENUM('vacuna','desparasitacion','cirugia','consulta','tratamiento','otro') | Tipo |
+| descripcion | TEXT | Detalles de la atención |
+| veterinario | VARCHAR(100) | Nombre del veterinario |
+| clinica | VARCHAR(150) | Clínica donde se atendió |
+| fecha | DATE | Fecha de atención |
+| proximo_control | DATE | Cuándo debe volver (NULL si no aplica) |
+| costo | DECIMAL(10,2) | Costo de la atención |
+| documentos_url | VARCHAR(255) | PDF de exámenes, recetas, etc. |
+| notas | TEXT | Observaciones adicionales |
+
+## 10. Tabla "CatalogoServicios"
+Catálogo estandarizado de servicios veterinarios con costos de referencia.
+
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| id_servicio (PK) | INT | Identificador |
+| categoria | ENUM('vacuna','desparasitacion','cirugia','tratamiento','examen','otro') | Tipo de servicio |
+| nombre | VARCHAR(150) | Ej: "Vacuna Antirrábica", "Esterilización Perro Macho" |
+| descripcion | TEXT | Detalles del servicio |
+| costo_promedio | DECIMAL(10,2) | Costo estándar en CLP |
+| especie_aplicable | ENUM('perro','gato','ambos') | A qué animales aplica |
+| frecuencia | VARCHAR(50) | Ej: "Anual", "Cada 6 meses", "Una vez" |
+| es_obligatorio | BOOLEAN | Si es vacuna/tratamiento obligatorio por ley |
+| icono_url | VARCHAR(255) | Ícono representativo (opcional) |
+| activo | BOOLEAN | Si está disponible para donaciones |
+| fecha_actualizacion | DATETIME | Última actualización de precio |
+
+## 11. Tabla "DonacionesEspecificas"
+Donaciones dirigidas a servicios veterinarios concretos.
+
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| id_donacion_especifica (PK) | INT | Identificador |
+| id_donacion (FK) | INT | Referencia a tabla Donaciones |
+| id_servicio (FK) | INT | Servicio del catálogo |
+| id_animal (FK) | INT | Animal beneficiado (NULL si genérico) |
+| id_refugio (FK) | INT | Refugio beneficiado |
+| cantidad | INT | Cantidad de servicios (ej: 3 vacunas) |
+| monto_unitario | DECIMAL(10,2) | Costo por unidad al momento de la donación |
+| estado_uso | ENUM('pendiente','utilizado','parcial') | Si ya se usó la donación |
+| fecha_uso | DATETIME | Cuándo se aplicó el servicio |
+| notas | TEXT | Observaciones |
+
+## 12. Tabla "ComprobantesServicios"
+Evidencia fotográfica y documental de servicios aplicados.
+
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| id_comprobante (PK) | INT | Identificador |
+| id_donacion_especifica (FK) | INT | Donación que se está comprobando |
+| id_animal (FK) | INT | Animal que recibió el servicio |
+| tipo_documento | ENUM('foto_animal','boleta','receta','carnet_vacuna','otro') | Tipo de evidencia |
+| url_archivo | VARCHAR(255) | Ruta del archivo subido |
+| descripcion | TEXT | Descripción de la foto/documento |
+| fecha_subida | DATETIME | Cuándo se subió |
+| subido_por | INT | FK a Usuarios (quien subió) |
+| verificado | BOOLEAN | Si admin ReCo lo verificó |
+| fecha_verificacion | DATETIME | Cuándo se verificó |
+
+## 13. Tabla "NecesidadesRefugio" *(opcional)*
+Lista de deseos/necesidades urgentes de cada refugio.
+
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| id_necesidad (PK) | INT | Identificador |
+| id_refugio (FK) | INT | Refugio que necesita |
+| tipo | ENUM('alimento','medicamento','servicio','articulo','otro') | Categoría |
+| descripcion | VARCHAR(200) | Ej: "10kg alimento para cachorros" |
+| monto_necesario | DECIMAL(10,2) | Costo total |
+| monto_recaudado | DECIMAL(10,2) | Lo que ya se ha conseguido |
+| prioridad | ENUM('baja','media','alta','urgente') | Nivel de urgencia |
+| estado | ENUM('activa','cumplida','cancelada') | Estado |
+| fecha_creacion | DATETIME | Cuándo se publicó |
+| fecha_limite | DATE | Fecha límite (opcional) |
+| imagen_url | VARCHAR(255) | Foto del ítem/animal |
+
+## 14. Tabla "PerfilAdoptante" *(opcional - para sistema de matching)*
+Perfil de preferencias del adoptante para mejorar el matching con animales.
+
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| id_perfil (PK) | INT | Identificador |
+| id_usuario (FK) | INT | Usuario |
+| tipo_vivienda | ENUM('casa','depto') | Tipo de hogar |
+| tiene_patio | BOOLEAN | Si tiene espacio exterior |
+| horas_disponibles | ENUM('muchas','algunas','pocas') | Tiempo libre |
+| nivel_energia | ENUM('activo','moderado','tranquilo') | Estilo de vida |
+| tiene_mascotas | BOOLEAN | Si ya tiene mascotas |
+| tiene_ninos | BOOLEAN | Si hay niños en casa |
+| experiencia_previa | BOOLEAN | Si ha tenido mascotas antes |
