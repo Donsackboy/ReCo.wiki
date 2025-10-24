@@ -64,6 +64,7 @@ Registra los animales disponibles, adoptados o en hogar temporal.
 |motivo_rechazo| TEXT|Si fue rechazado, por qué|
 |motivo_cancelacion| TEXT|Si el usuario cancela, por qué|
 |fecha_cancelacion|DATETIME|Cuándo canceló el usuario|
+|regiones_postulacion|JSONField|son las regiones de las que acepta animales|
 
 ## 5. Tabla "Donaciones"
 Control de las donaciones únicas y recurrentes (suscripciones).
